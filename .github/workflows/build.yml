@@ -1,0 +1,17 @@
+name: Compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S CalleAfroGuitar -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: CalleAfroGuitar-${{ matrix.os }}
+          path: build/CalleAfroGuitar_artefacts/Release
